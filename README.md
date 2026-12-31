@@ -22,3 +22,9 @@ Reference review used ten evenly spaced frames each from four public Vide Infra 
 In journey.js, a native sticky stage holds the composition. ScrollTrigger maps scroll distance to 100 timeline units. The lake expands during units 1–37, its title enters at 24 and leaves from 49, the three courtyard masks start at 52, 58 and 63, and Arrival starts at 74. Scroll up to reverse the sequence. These are Estriya timings. CSS shortens the journey on mobile. Reduced motion and short landscape screens show a still instead.
 
 For regression testing, check the first visit, scroll back, then skip directly to architecture. At 0%, 46%, 99% and 0% of the sticky range, expect respectively neither animated heading, Lake Como, Arrival, then neither. Toggle reduced motion and verify the sticky sequence collapses. Test the navigation links, floor plan selection and enquiry draft after changes.
+
+## Estate interaction
+
+[Published interaction reference](https://www.awwwards.com/inspiration/interactive-3d-map-pyzhevsky). The recording shows a change in viewing angle and a right-hand story panel. The implementation uses an independent orthographic Canvas projection, procedural concept buildings and four keyboard-accessible locations. The site plan does not represent surveyed geography. Drag horizontally to orbit, or use the rotation and zoom controls. Escape closes location details.
+
+Set VITE_SALES_EMAIL and VITE_WHATSAPP (international number) to approved public values before building. The form creates a local draft and has no submission endpoint.

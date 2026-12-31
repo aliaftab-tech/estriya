@@ -55,6 +55,7 @@
               ><svg class="down"><use href="#arrow" /></svg></span
             >Scroll to explore</a
           >
+          <a class="maplink" href="#area">3D Estate map ↗</a>
           <div class="controls">
             <div class="counter" aria-live="polite" aria-atomic="true">
               <span id="num">01</span><span class="track"></span>04<span
@@ -173,6 +174,28 @@
           ></a>
         </div>
       </section>
+      <section id="area" aria-label="Interactive estate map">
+        <canvas aria-hidden="true"></canvas>
+        <div class="maphead">
+          <div class="label">04 / Concept map</div>
+          <h2>Explore Estriya</h2>
+        </div>
+        <div id="pins"></div>
+        <div class="tools">
+          <button aria-label="Rotate left">↶</button
+          ><button aria-label="Rotate right">↷</button
+          ><button aria-label="Zoom in">+</button
+          ><button aria-label="Zoom out">−</button
+          ><button id="reset">Reset</button>
+        </div>
+        <aside id="detail" hidden>
+          <button aria-label="Close location">×</button>
+          <div class="label"></div>
+          <h3></h3>
+          <p></p>
+          <img alt="" /><button class="line enquire">Enquire ↗</button>
+        </aside>
+      </section>
     </main>
     <footer>
       <img src="/mark.svg" width="56" alt="" />
@@ -191,7 +214,7 @@
       <nav>
         <a href="#home">Estriya</a><a href="#architecture">Architecture</a
         ><a href="#residences">Residences</a
-        ><a href="#lifestyle">Life at Estriya</a
+        ><a href="#lifestyle">Life at Estriya</a><a href="#area">Estate map</a
         ><button class="enquire">Enquire ↗</button>
       </nav>
     </dialog>

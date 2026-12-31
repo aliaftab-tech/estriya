@@ -1,3 +1,4 @@
+import "./estate.js";
 import { initJourney } from "./journey.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -190,3 +191,22 @@ copy.onclick = async () => {
     copy.textContent = "Select and copy";
   }
 };
+
+// Public sales channels only. Leave blank until the project owner confirms them.
+const salesEmail = import.meta.env.VITE_SALES_EMAIL?.trim();
+const whatsapp = import.meta.env.VITE_WHATSAPP?.replace(/\D/g, "");
+if (salesEmail || whatsapp) {
+  const channels = document.createElement("div");
+  $("#contact h3").after(channels);
+  function link(label, url) {
+    const el = document.createElement("a");
+    el.className = "line";
+    el.textContent = label;
+    el.href = url;
+    channels.append(el, document.createElement("br"));
+  }
+  if (salesEmail) link(salesEmail, "mailto:" + salesEmail);
+  if (whatsapp) link("WhatsApp +" + whatsapp, "https://wa.me/" + whatsapp);
+  $("#note").textContent =
+    "Contact us directly above or create a draft to copy.";
+}

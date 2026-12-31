@@ -209,7 +209,7 @@ export function finder(types, open, plan) {
           trigger: "#inside",
           start: "top bottom",
           end: "bottom bottom",
-          scrub: 0.32,
+          scrub: 0.5,
         },
       })
       .from(
@@ -234,19 +234,19 @@ export function finder(types, open, plan) {
       )
       .from(
         ".dusk",
-        { yPercent: 100, duration: 0.87, ease: "power2.inOut" },
+        { yPercent: 100, duration: 1.08, ease: "power1.inOut" },
         1.12,
       )
       .from(
         ".dusk img",
-        { yPercent: -45, scale: 1.3, duration: 0.87, ease: "power2.inOut" },
+        { yPercent: -45, scale: 1.3, duration: 1.08, ease: "power1.inOut" },
         1.12,
       )
       .from(
         ".metrics>*",
         { opacity: 0, y: 38, stagger: 0.08, duration: 0.42 },
-        1.86,
+        2.08,
       )
-      .to(".interior", { scale: 1.09, ease: "none", duration: 1.22 }, 1);
+      .to(".interior", { scale: 1.09, ease: "none", duration: 1.6 }, 1);
   });
 }

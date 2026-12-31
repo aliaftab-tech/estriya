@@ -161,6 +161,36 @@
           <button class="find pill">Select an apartment ↗</button>
         </div>
       </section>
+      <section id="finishes" aria-label="Interior details">
+        <div class="hearth">
+          <img
+            src="/hearth.webp"
+            alt="Travertine fireplace beside the lake"
+            loading="lazy"
+          />
+          <div class="materials">
+            <div class="label">Inside Estriya</div>
+            <details name="materials">
+              <summary>Stone fireplaces</summary>
+              <p>
+                A single ledge of honey-toned travertine runs beneath the fire.
+              </p>
+            </details>
+            <details name="materials">
+              <summary>Walnut panelling</summary>
+              <p>
+                Dark walnut wraps the living room wall from floor to ceiling.
+              </p>
+            </details>
+            <details name="materials">
+              <summary>Lake-facing windows</summary>
+              <p>
+                Full-height glazing frames the water from the reading chair.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
       <section id="residences">
         <div class="label">02 &nbsp; / &nbsp; The collection</div>
         <h2>Residences</h2>
@@ -258,18 +288,52 @@
       </div>
     </dialog>
 
-    <footer>
-      <img src="/mark.svg" width="56" alt="" />
-      <h2>Private enquiries</h2>
-      <button class="enquire pill">
-        Enquire <svg><use href="#arrow" /></svg>
-      </button>
-      <div>
-        <span
-          >Estriya &nbsp; © 2026 · Concept project · Illustrative renders</span
-        ><a href="#opening">Back to top ↑</a>
+    <div id="finale">
+      <div class="last-frame">
+        <section class="garage">
+          <img
+            src="/garage.webp"
+            loading="lazy"
+            alt="Two cars in a walnut-lined residential garage"
+          />
+          <h2>Parking</h2>
+          <p>
+            <span class="label">05 &nbsp; / &nbsp; Private arrival</span>From
+            the road to the lake,<br />
+            a quiet place to arrive.
+          </p>
+        </section>
+        <section class="index-strip" aria-label="Estriya in detail">
+          <p>
+            <span class="label">Architecture</span>Travertine terraces follow
+            the curve of the shoreline.
+          </p>
+          <p>
+            <span class="label">Interiors</span>Warm oak frames the changing
+            light on the lake.
+          </p>
+          <p>
+            <span class="label">Residences</span>Three layouts, from 88 to 231
+            square metres.
+          </p>
+          <p>
+            <span class="label">Pool</span>Olive trees shade the stone deck
+            beside the water.
+          </p>
+        </section>
+        <footer class="closing">
+          <a class="return" href="#opening" aria-label="Back to top">↑</a>
+          <strong>Estriya</strong>
+          <section aria-label="Explore Estriya">
+            <a href="#architecture">Architecture</a
+            ><button class="find">Select an apartment ↗</button
+            ><button class="enquire">Enquire ↗</button>
+          </section>
+          <small>© Estriya 2026 · Concept project</small
+          ><small>Lake Como, Italy</small>
+        </footer>
       </div>
-    </footer>
+    </div>
     <dialog id="drawer" aria-label="Navigation">
       <button class="close" aria-label="Close menu">×</button>
       <nav>
@@ -277,7 +341,7 @@
         <a href="#opening">Estriya</a><a href="#architecture">Architecture</a
         ><a href="#residences">Residences</a
         ><a href="#lifestyle">Life at Estriya</a><a href="#area">Estate map</a
-        ><button class="enquire">Enquire ↗</button>
+        ><a href="#finale">Parking</a><button class="enquire">Enquire ↗</button>
       </nav>
     </dialog>
     <dialog id="layout" aria-labelledby="planTitle">

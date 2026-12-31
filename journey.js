@@ -43,7 +43,7 @@ export function initJourney() {
           invalidateOnRefresh: true,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.33,
+          scrub: 0.52,
           onLeave: () => portraits.pause(),
           onEnterBack: () => portraits.resume(),
         },
@@ -51,7 +51,11 @@ export function initJourney() {
       .from(".signature", { opacity: 0, duration: 0.15 }, 0.04)
       .to(
         ".aperture",
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.74, ease: "power1.out" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.82,
+          ease: "power1.inOut",
+        },
         0,
       )
       .to(".title", { xPercent: -32, duration: 0.8 }, 0)
@@ -59,8 +63,8 @@ export function initJourney() {
       .to("h1", { yPercent: -140, duration: 0.48 }, 0)
       .fromTo(
         ".scene",
-        { scale: 1.27, transformOrigin: "right center" },
-        { scale: 1, duration: 1 },
+        { scale: 1.35, transformOrigin: "right center" },
+        { scale: 1, duration: 1, ease: "power1.inOut" },
         0,
       );
     gsap.fromTo(
@@ -78,7 +82,7 @@ export function initJourney() {
       },
     );
 
-    document.querySelectorAll("#residences h2,footer h2").forEach((el) => {
+    document.querySelectorAll("#residences h2").forEach((el) => {
       gsap.from(el, {
         opacity: 0,
         y: 48,
@@ -87,15 +91,6 @@ export function initJourney() {
         ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 96%", fastScrollEnd: true },
       });
-    });
-    gsap.from("footer", {
-      clipPath: "inset(0% 7% 0% 7%)",
-      scrollTrigger: {
-        trigger: "footer",
-        start: "top bottom",
-        end: "bottom bottom",
-        scrub: 0.32,
-      },
     });
   });
   mm.add(
@@ -127,7 +122,7 @@ export function initJourney() {
           trigger: "#journey",
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.38,
+          scrub: 0.53,
         },
       });
       cut
@@ -196,7 +191,7 @@ function mmScenes() {
         trigger: section,
         start: "top bottom",
         end: "bottom bottom",
-        scrub: 0.36,
+        scrub: 0.46,
         invalidateOnRefresh: true,
       },
     });

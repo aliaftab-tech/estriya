@@ -44,3 +44,9 @@ The supplied 86.6-second recording informed these scene changes. The opening (0�
 The recording is a visual reference. All chapter timings in the browser depend on native scroll distance. The portrait loop runs independently and pauses beyond the opening. The stills are local WebP renders. The site uses neither the recording nor the reference project's media.
 
 For QA, scroll slowly and then reverse across each seam. Test the Architecture and Life at Estriya menu links on narrow and wide screens. The text should be visible after scrolling settles. When editing panorama duration, adjust the matching scroll margins in cinema.css. Reduced motion keeps the content and manual controls while removing the scroll timelines.
+
+## Phase 6 — Motion and closing sequence
+
+[Lenis](https://github.com/darkroomengineering/lenis#gsap-scrolltrigger) runs from the GSAP ticker. The wheel multiplier is 0.67 and interpolation is 0.068. A 500 CSS pixel wheel gesture settles at 335 pixels away from the boundaries. Touch retains native inertia. Modal dialogs suspend page motion. Reduced motion bypasses Lenis and scroll timelines. The [ScrollTrigger scrub setting](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) delays the visual layers slightly behind the scroll position.
+
+The reference recording around 44–53 seconds informed the interior wipes and expandable material descriptions. The final 76–86 seconds informed a parking panorama, four editorial columns and the ivory footer rising over the cars. The photography and property descriptions are illustrative. Check menu destinations, reverse motion, independently scrolling dialogs, the material summaries and the footer link after timing changes.

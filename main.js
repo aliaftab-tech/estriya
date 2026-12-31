@@ -1,3 +1,4 @@
+import { installMotion } from "./motion.js";
 import { finder } from "./finder.js";
 import "./estate.js";
 import { initJourney } from "./journey.js";
@@ -74,6 +75,7 @@ $("#home").ontouchend = (e) => {
     change(dx < 0 ? 1 : -1);
 };
 initJourney();
+installMotion();
 function openPanel(panel) {
   document.querySelector("dialog[open]")?.close();
   panel.showModal();

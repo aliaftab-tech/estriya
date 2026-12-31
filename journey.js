@@ -18,66 +18,76 @@ export function initJourney() {
     );
   }
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".title > *", {
-      y: 26,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.12,
-      ease: "power3.out",
+    gsap.from("h1,.title p", { opacity: 0, y: 18, duration: 1, stagger: 0.16 });
+    gsap.to("header i", {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: { start: 0, end: "max", scrub: true },
     });
+    const portraits = gsap
+      .timeline({
+        repeat: -1,
+        repeatDelay: 4,
+        defaults: { duration: 1.4, ease: "power3.inOut" },
+      })
+      .to(".portrait img:nth-child(2)", { clipPath: "inset(0% 0% 0% 0%)" }, 4)
+      .to(".portrait img:last-child", { clipPath: "inset(0% 0% 0% 0%)" }, 8)
+      .set(".portrait img:nth-child(2)", { clipPath: "inset(100% 0% 0% 0%)" })
+      .to(".portrait img:last-child", { clipPath: "inset(0% 0% 100% 0%)" }, 12)
+      .set(".portrait img:last-child", { clipPath: "inset(100% 0% 0% 0%)" });
     gsap
       .timeline({
+        defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: "#home",
+          trigger: "#opening",
+          invalidateOnRefresh: true,
           start: "top top",
+          end: "bottom bottom",
+          scrub: 0.33,
+          onLeave: () => portraits.pause(),
+          onEnterBack: () => portraits.resume(),
+        },
+      })
+      .from(".signature", { opacity: 0, duration: 0.15 }, 0.04)
+      .to(
+        ".aperture",
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.74, ease: "power1.out" },
+        0,
+      )
+      .to(".title", { xPercent: -32, duration: 0.8 }, 0)
+      .to(".portrait", { yPercent: 22, scale: 1.28, duration: 0.75 }, 0)
+      .to("h1", { yPercent: -140, duration: 0.48 }, 0)
+      .fromTo(
+        ".scene",
+        { scale: 1.27, transformOrigin: "right center" },
+        { scale: 1, duration: 1 },
+        0,
+      );
+    gsap.fromTo(
+      ".collection img",
+      { scale: 1.22, yPercent: -8 },
+      {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#residences",
+          start: "top bottom",
           end: "bottom top",
           scrub: true,
         },
-      })
-      .to(".scene", { scale: 1.12, yPercent: 22, ease: "none", duration: 1 }, 0)
-      .to(
-        ".title",
-        { yPercent: -28, opacity: 0, duration: 0.68, ease: "power1.in" },
-        0,
-      );
-    document.querySelectorAll("figure").forEach((figure) => {
-      gsap.fromTo(
-        figure.querySelector("img"),
-        { scale: 1.18, yPercent: -7 },
-        {
-          yPercent: 7,
-          ease: "none",
-          scrollTrigger: {
-            trigger: figure,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        },
-      );
-      gsap.from(figure, {
-        clipPath: "inset(12% 8% 12% 8%)",
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: figure,
-          start: "top 95%",
-          end: "center 55%",
-          scrub: 0.4,
-        },
+      },
+    );
+
+    document.querySelectorAll("#residences h2,footer h2").forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 48,
+        clipPath: "inset(0% 0% 100% 0%)",
+        duration: 1.15,
+        ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 96%", fastScrollEnd: true },
       });
     });
-    document
-      .querySelectorAll(".spread h2,#residences h2,footer h2")
-      .forEach((el) => {
-        gsap.from(el, {
-          opacity: 0,
-          y: 48,
-          clipPath: "inset(0% 0% 100% 0%)",
-          duration: 1.15,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 96%", fastScrollEnd: true },
-        });
-      });
     gsap.from("footer", {
       clipPath: "inset(0% 7% 0% 7%)",
       scrollTrigger: {
@@ -88,6 +98,10 @@ export function initJourney() {
       },
     });
   });
+  mm.add(
+    "(min-height:541px) and (prefers-reduced-motion:no-preference)",
+    mmScenes,
+  );
   mm.add(
     "(prefers-reduced-motion: no-preference) and (min-height:441px)",
     () => {
@@ -100,8 +114,9 @@ export function initJourney() {
         },
       });
       entry
-        .from(".west", { yPercent: 58, duration: 1, ease: "none" }, 0)
-        .from(".east", { yPercent: 108, duration: 1, ease: "none" }, 0)
+        .from(".west", { yPercent: 40, duration: 1, ease: "none" }, 0)
+        .from(".middle", { yPercent: 86, duration: 1, ease: "none" }, 0)
+        .from(".east", { yPercent: 60, duration: 1, ease: "none" }, 0)
         .from(".verse", { yPercent: 50, opacity: 0, duration: 0.65 }, 0.22);
 
       // The photo stays full-size under a moving window. The three masks share
@@ -167,4 +182,80 @@ export function initJourney() {
         .from(".rail", { scaleX: 0.05, duration: 100, ease: "none" }, 0);
     },
   );
+}
+
+function mmScenes() {
+  document.querySelectorAll(".spread").forEach((section) => {
+    const figure = section.querySelector("figure");
+    const copy = section.querySelector(".panorama>div");
+    const word = section.querySelector(".waterword");
+    gsap.set([...copy.children], { autoAlpha: 0 });
+    const scene = gsap.timeline({
+      defaults: { ease: "power2.inOut" },
+      scrollTrigger: {
+        trigger: section,
+        start: "top bottom",
+        end: "bottom bottom",
+        scrub: 0.36,
+        invalidateOnRefresh: true,
+      },
+    });
+    // Hide the whole rail until its photograph has cleared the type.
+    scene.set(copy, { visibility: "hidden" }, 0);
+    if (word) {
+      scene
+        .fromTo(
+          figure,
+          { clipPath: "inset(28% 33% 28% 33%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.82 },
+          0.49,
+        )
+        .fromTo(
+          word,
+          { opacity: 0, letterSpacing: ".22em" },
+          { opacity: 1, letterSpacing: ".47em", duration: 0.46 },
+          0.42,
+        )
+        .to(word, { autoAlpha: 0, yPercent: -40, duration: 0.35 }, 1.03);
+    }
+    const at = word ? 1.36 : 0.72;
+    scene
+      .fromTo(
+        figure,
+        { clipPath: "inset(0% 0% 0% 0%)" },
+        {
+          clipPath: () =>
+            innerWidth <= 760
+              ? "inset(0% 0% 0% 0%)"
+              : word
+                ? "inset(0% 0% 0% 32%)"
+                : "inset(0% 32% 0% 0%)",
+          duration: 0.63,
+          immediateRender: !word,
+        },
+        at,
+      )
+      .fromTo(
+        figure.firstElementChild,
+        { scale: 1.28, yPercent: -9 },
+        { scale: 1.08, yPercent: 3, ease: "none", duration: at + 1.23 },
+        0,
+      )
+      .from(
+        copy,
+        { yPercent: () => (innerWidth <= 760 ? 105 : 30), duration: 0.57 },
+        at + 0.06,
+      )
+      .set(
+        copy,
+        { visibility: "visible" },
+        at + (innerWidth <= 760 ? 0.08 : 0.43),
+      )
+      .fromTo(
+        [...copy.children],
+        { y: 16, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.32, stagger: 0.035 },
+        at + 0.38,
+      );
+  });
 }

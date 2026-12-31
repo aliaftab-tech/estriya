@@ -36,3 +36,11 @@ The project domain returned HTTP 403. The [Awwwards case](https://www.awwwards.c
 Estriya keeps the apartment shortcut on the opening screen and in navigation. Scroll through Interiors to reveal 88–231 m². The selector uses an original generated elevation. CSS perspective separates four independently selectable textured levels and rotates them together. This illustrative model has no surveyed dimensions or rear elevation. Drag horizontally or use the turn buttons. Filter by bedroom count, save units, compare dimensions and open a schematic plan. Saved IDs use localStorage when available. Only a browser-local draft is created. Replace the sample inventory, facade and schematic plans before marketing real units.
 
 The filter and floor state live in finder.js. Unit numbers 101–102, 201–202, 301–302 and 401 are examples. The earlier estate overview is a separate neighbourhood illustration. All images depict concepts.
+
+## Phase 5 — Cinematic scroll
+
+The supplied 86.6-second recording informed these scene changes. The opening (0–7 seconds) uses a portrait at the left third with the wordmark crossing its top edge. A separate moving mask reveals the exterior so camera scale can change independently of the reveal width. The three adjoining architectural crops around 13 seconds informed the entrance to the lake sequence. The courtyard around 40 seconds informed the edge-to-edge photography and ivory copy rail. The interior sequence around 46–54 seconds uses a moving horizontal seam. The incoming terrace moves up inside a clipped layer with an opposing image offset. The landscape inset and lettering near 73 seconds inspired the Lakeside chapter.
+
+The recording is a visual reference. All chapter timings in the browser depend on native scroll distance. The portrait loop runs independently and pauses beyond the opening. The stills are local WebP renders. The site uses neither the recording nor the reference project's media.
+
+For QA, scroll slowly and then reverse across each seam. Test the Architecture and Life at Estriya menu links on narrow and wide screens. The text should be visible after scrolling settles. When editing panorama duration, adjust the matching scroll margins in cinema.css. Reduced motion keeps the content and manual controls while removing the scroll timelines.

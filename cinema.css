@@ -1,0 +1,470 @@
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  color: white;
+  padding: 0 2vw;
+  height: clamp(56px, 7svh, 86px);
+  background: linear-gradient(#17120ec2, #17120e69);
+  border-color: #fff3;
+}
+header i {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+header button,
+header a {
+  font-size: clamp(10px, 0.73vw, 14px);
+  height: 100%;
+  text-shadow: 0 1px 5px #0009;
+}
+header .quick {
+  display: flex;
+}
+.signature {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) scaleX(1.25);
+  font-weight: 400;
+  font-size: 1.4vw;
+  letter-spacing: 0.16em;
+}
+#opening {
+  height: 245svh;
+}
+#home {
+  position: sticky;
+  top: 0;
+  min-height: 0;
+  background: linear-gradient(165deg, #191613 7%, #413a34 50%, #857a69 100%);
+}
+#home:after {
+  background: linear-gradient(
+    #110c071f,
+    transparent 20%,
+    transparent 76%,
+    #140e0677
+  );
+}
+.title {
+  inset: 0 auto 0 0;
+  width: 66.666%;
+  transform: none;
+  text-align: center;
+  z-index: 0;
+  color: #e6ddce;
+  text-shadow: none;
+}
+.title:before,
+.poem:before,
+.panorama:before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: center/cover url(/shade.svg);
+  opacity: 0.34;
+  filter: blur(10px);
+  transform-origin: bottom left;
+  pointer-events: none;
+}
+.title:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: #fff1;
+  z-index: -1;
+}
+.portrait {
+  position: absolute;
+  width: min(27%, 36svh);
+  height: 48%;
+  top: 29%;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.62) brightness(0.82);
+}
+.portrait img + img {
+  clip-path: inset(100% 0 0 0);
+}
+h1 {
+  position: absolute;
+  top: 29%;
+  width: 100%;
+  font: 340 6.9vw/1 Manrope;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  text-transform: uppercase;
+  transform: translateY(-55%) scaleX(1.27);
+  margin: 0;
+}
+.title p {
+  position: absolute;
+  top: 89%;
+  width: 100%;
+  margin: 0;
+  transform: translateY(-50%);
+  text-transform: uppercase;
+  font: 550 clamp(10px, 0.76vw, 15px)/1.7 Manrope;
+  letter-spacing: 0.19em;
+}
+.aperture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 66.666%);
+}
+.scene img {
+  object-position: 76% center;
+}
+.base {
+  inset: auto 2vw 3svh;
+}
+.base a,
+.counter {
+  font-size: 10px;
+}
+.track {
+  width: 4vw;
+}
+.base .circle {
+  width: 39px;
+  height: 39px;
+}
+.base svg {
+  width: 18px;
+}
+.counter {
+  gap: 10px;
+  margin-right: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .title:before,
+  .poem:before,
+  .panorama:before {
+    animation: wind 10s ease-in-out infinite alternate;
+  }
+  .portrait img {
+    animation: breathe 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes wind {
+  to {
+    transform: rotate(5deg) scale(1.07);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.13);
+  }
+}
+@media (max-width: 760px) {
+  .signature {
+    display: none;
+  }
+  header {
+    padding: 0 4vw;
+  }
+  header button,
+  header a {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .title {
+    width: 78%;
+  }
+  .aperture {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 0 0 78%);
+  }
+  .portrait {
+    width: 65%;
+    height: 43%;
+  }
+  h1 {
+    font-size: 10.3vw;
+    transform: translateY(-55%) scaleX(1.08);
+    letter-spacing: 0.1em;
+  }
+  .title p {
+    top: 80%;
+  }
+  .base {
+    left: 4vw;
+    right: 4vw;
+  }
+  .base a {
+    font-size: 0;
+    gap: 0;
+  }
+  .track {
+    width: 11vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #opening {
+    height: auto;
+  }
+}
+header .quick {
+  position: static;
+  margin: 0 auto 0 4vw;
+}
+#journey {
+  background: linear-gradient(145deg, #211c18, #72685b);
+  color: var(--paper);
+}
+.print,
+.west,
+.east,
+.middle {
+  top: 0;
+  left: 0;
+  width: 33.4%;
+  height: 48%;
+  bottom: auto;
+}
+.middle {
+  left: 33.33%;
+}
+.east {
+  left: 66.66%;
+}
+.verse {
+  position: absolute;
+  top: 54%;
+  left: 10%;
+  transform: none;
+  text-align: left;
+}
+.verse h2 {
+  font-size: min(6vw, 11svh);
+}
+.navigation a {
+  background: none;
+  padding: 0;
+}
+.spread {
+  display: block;
+  padding: 0;
+  height: 200svh;
+}
+.panorama {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 68% 32%;
+  align-items: center;
+}
+.panorama:before {
+  opacity: 0.09;
+}
+.panorama figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  clip-path: inset(0 32% 0 0);
+}
+.panorama > div {
+  grid-column: 2;
+  position: relative;
+  z-index: 1;
+  padding: 0 3vw;
+}
+.panorama h2,
+#residences h2 {
+  font-size: min(4.6vw, 9svh);
+  margin: 3svh 0;
+}
+.panorama p {
+  font-size: clamp(13px, 1vw, 18px);
+}
+#lifestyle .panorama {
+  grid-template-columns: 32% 68%;
+}
+#lifestyle .panorama > div {
+  grid-column: 1;
+}
+#lifestyle figure {
+  clip-path: inset(0 0 0 32%);
+}
+#residences {
+  position: relative;
+  padding: 12svh 4vw 7svh 65%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  background: #332d27;
+}
+.collection {
+  display: block;
+  margin-top: 4svh;
+  width: 100%;
+}
+.collection figure {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 61%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+#options button {
+  font-size: min(3vw, 6svh);
+}
+.dusk,
+.dusk img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dusk {
+  overflow: hidden;
+  filter: brightness(0.7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #inside {
+    height: 290svh;
+  }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .verse h2 {
+    font-size: min(12vw, 10svh);
+  }
+  .panorama,
+  #lifestyle .panorama {
+    display: flex;
+    align-items: end;
+  }
+  .panorama > div {
+    padding: 4vh 6vw 6vh;
+    width: 100%;
+    background: var(--paper);
+  }
+  .panorama figure,
+  #lifestyle figure {
+    clip-path: none;
+    height: 100%;
+  }
+  .panorama p {
+    line-height: 1.5;
+    max-width: none;
+  }
+  .panorama h2,
+  #residences h2 {
+    font-size: clamp(38px, 7svh, 64px);
+    margin: 1.5svh 0;
+  }
+  .panorama br {
+    display: none;
+  }
+  .panorama em:before {
+    content: " ";
+  }
+  .panorama .line {
+    margin-top: 1vh;
+  }
+  #residences {
+    padding: 47svh 6vw 6svh;
+  }
+  .collection figure {
+    width: 100%;
+    height: 42svh;
+  }
+  #options button {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+  .spread {
+    height: auto;
+  }
+  .panorama {
+    min-height: 620px;
+  }
+  .dusk {
+    display: none;
+  }
+}
+.maphead {
+  padding-top: max(78px, 10svh);
+}
+.waterword {
+  display: none;
+}
+@media (min-height: 541px) and (prefers-reduced-motion: no-preference) {
+  #lifestyle {
+    height: 270svh;
+  }
+  .waterword {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font: 350 7vw/1 Manrope;
+    text-transform: uppercase;
+    text-shadow: 0 1px 12px #23180980;
+    pointer-events: none;
+  }
+}
+@media (max-width: 760px) {
+  .maplink {
+    max-width: 65px;
+    text-align: right;
+    justify-content: end;
+  }
+  .scene img {
+    object-position: 65% center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aperture {
+    clip-path: none;
+  }
+  .title {
+    background: #16100a99;
+    z-index: 1;
+    width: 100%;
+    pointer-events: none;
+  }
+  .portrait {
+    display: none;
+  }
+  .base {
+    z-index: 2;
+  }
+}
+@media (min-height: 541px) and (prefers-reduced-motion: no-preference) {
+  #architecture {
+    scroll-margin-top: -65svh;
+  }
+  #lifestyle {
+    scroll-margin-top: -135svh;
+  }
+}

@@ -215,7 +215,7 @@ export function finder(types, open, plan) {
       .from(
         ".interior",
         {
-          clipPath: "inset(18% 30% 0% 30%)",
+          yPercent: -5,
           scale: 1.14,
           duration: 1,
           ease: "power2.out",
@@ -233,9 +233,19 @@ export function finder(types, open, plan) {
         1.12,
       )
       .from(
+        ".dusk",
+        { yPercent: 100, duration: 0.87, ease: "power2.inOut" },
+        1.12,
+      )
+      .from(
+        ".dusk img",
+        { yPercent: -45, scale: 1.3, duration: 0.87, ease: "power2.inOut" },
+        1.12,
+      )
+      .from(
         ".metrics>*",
         { opacity: 0, y: 38, stagger: 0.08, duration: 0.42 },
-        1.47,
+        1.86,
       )
       .to(".interior", { scale: 1.09, ease: "none", duration: 1.22 }, 1);
   });

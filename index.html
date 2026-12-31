@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/cinema.css" />
     <script type="module" src="/main.js"></script>
   </head>
   <body>
@@ -23,62 +24,72 @@
         />
       </symbol>
     </svg>
+    <header>
+      <button id="menu" aria-label="Menu" aria-haspopup="dialog">
+        <span></span>
+      </button>
+      <button class="find quick">Select an apartment</button>
+      <a class="signature" href="#opening">Estriya</a>
+      <a class="maplink" href="#area">3D Estate map ↗</a>
+      <i></i>
+    </header>
     <main>
-      <section
-        id="home"
-        aria-label="Estriya photography"
-        aria-roledescription="carousel"
-      >
-        <div class="scene">
-          <img
-            src="/exterior.webp"
-            alt="Curved travertine balconies overlooking Lake Como"
-            fetchpriority="high"
-          />
-        </div>
-        <header>
-          <button id="menu" aria-haspopup="dialog"><span></span>Menu</button
-          ><button class="find quick">Select an apartment ↗</button
-          ><img src="/mark.svg" alt="" width="48" height="52" /><button
-            class="enquire pill"
-          >
-            Enquire <svg><use href="#arrow" /></svg>
-          </button>
-        </header>
-        <div class="title">
-          <div class="label place">Lake Como, Italy</div>
-          <h1>Estriya</h1>
-          <p>Private Lakeside Residences</p>
-        </div>
-        <div class="base">
-          <a href="#journey"
-            ><span class="circle"
-              ><svg class="down"><use href="#arrow" /></svg></span
-            >Scroll to explore</a
-          >
-          <a class="maplink" href="#area">3D Estate map ↗</a>
-          <div class="controls">
-            <div class="counter" aria-live="polite" aria-atomic="true">
-              <span id="num">01</span><span class="track"></span>04<span
-                class="sr"
-                id="caption"
-                >Exterior</span
-              >
+      <div id="opening">
+        <section
+          id="home"
+          aria-label="Estriya photography"
+          aria-roledescription="carousel"
+        >
+          <div class="title">
+            <div class="portrait" aria-hidden="true">
+              <img src="/muse.webp" alt="" /><img
+                src="/image0.webp"
+                alt=""
+              /><img src="/image2.webp" alt="" />
             </div>
-            <button class="circle prev" aria-label="Previous photograph">
-              <svg><use href="#arrow" /></svg>
-            </button>
-            <button class="circle next" aria-label="Next photograph">
-              <svg><use href="#arrow" /></svg>
-            </button>
+            <h1>Estriya</h1>
+            <p>Private residences<br />Lake Como, Italy</p>
           </div>
-        </div>
-      </section>
+          <div class="aperture">
+            <div class="scene">
+              <img
+                src="/exterior.webp"
+                alt="Curved travertine balconies overlooking Lake Como"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+          <div class="base">
+            <a href="#journey"
+              ><span class="circle"
+                ><svg class="down"><use href="#arrow" /></svg></span
+              >Scroll to explore</a
+            >
+
+            <div class="controls">
+              <div class="counter" aria-live="polite" aria-atomic="true">
+                <span id="num">01</span><span class="track"></span>04<span
+                  class="sr"
+                  id="caption"
+                  >Exterior</span
+                >
+              </div>
+              <button class="circle prev" aria-label="Previous photograph">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <button class="circle next" aria-label="Next photograph">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
       <section id="journey" aria-label="The approach to Estriya">
         <div class="stage">
           <div class="poem">
             <img src="/image3.webp" alt="" class="print west" loading="lazy" />
             <img src="/image2.webp" alt="" class="print east" loading="lazy" />
+            <img src="/facade.webp" alt="" class="print middle" />
             <div class="verse">
               <div class="label">The approach</div>
               <h2>
@@ -110,29 +121,38 @@
         </div>
       </section>
       <section id="architecture" class="spread">
-        <div>
-          <div class="label">01 &nbsp; / &nbsp; Architecture</div>
-          <h2>Following the<br /><em>shoreline</em></h2>
-          <p>
-            From the lake, the terraces trace the curves of the shore. Up close,
-            pale travertine gives way to warm oak, bronze frames and the silver
-            leaves of olive trees.
-          </p>
-          <a class="line" href="#residences"
-            >Explore residences <svg><use href="#arrow" /></svg
-          ></a>
+        <div class="panorama">
+          <div>
+            <div class="label">01 &nbsp; / &nbsp; Architecture</div>
+            <h2>Following the<br /><em>shoreline</em></h2>
+            <p>
+              From the lake, the terraces trace the curves of the shore. Up
+              close, pale travertine gives way to warm oak, bronze frames and
+              the silver leaves of olive trees.
+            </p>
+            <a class="line" href="#residences"
+              >Explore residences <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <figure>
+            <img
+              src="/image3.webp"
+              loading="lazy"
+              alt="Sunlight across the travertine and timber facade"
+            />
+          </figure>
         </div>
-        <figure>
-          <img
-            src="/image3.webp"
-            loading="lazy"
-            alt="Sunlight across the travertine and timber facade"
-          />
-        </figure>
       </section>
       <section id="inside" aria-label="Inside the residences">
         <div class="screen">
           <div class="interior"></div>
+          <div class="dusk">
+            <img
+              loading="lazy"
+              src="/image2.webp"
+              alt="Sunset on the terrace"
+            />
+          </div>
           <div class="letters" aria-label="Interiors">Interiors</div>
           <div class="metrics">
             <span><small>From</small>88</span><em>Interior area in m²</em
@@ -163,28 +183,31 @@
         </div>
       </section>
       <section id="lifestyle" class="spread">
-        <figure>
-          <img
-            src="/image1.webp"
-            loading="lazy"
-            alt="Stone deck with loungers and lakeside infinity pool"
-          />
-        </figure>
-        <div>
-          <div class="label">03 &nbsp; / &nbsp; Life at Estriya</div>
-          <h2>At the <br /><em>water’s edge</em></h2>
-          <p>
-            Swim beneath the olive trees in the morning. As the sun dips behind
-            the mountains, follow the stone steps down to the lake for an
-            evening on the water.
-          </p>
-          <a
-            class="line"
-            href="https://www.google.com/maps/search/?api=1&query=Lake+Como+Italy"
-            target="_blank"
-            rel="noopener"
-            >Explore Lake Como <svg><use href="#arrow" /></svg
-          ></a>
+        <div class="panorama">
+          <span class="waterword" aria-hidden="true">Lakeside</span>
+          <figure>
+            <img
+              src="/image1.webp"
+              loading="lazy"
+              alt="Stone deck with loungers and lakeside infinity pool"
+            />
+          </figure>
+          <div>
+            <div class="label">03 &nbsp; / &nbsp; Life at Estriya</div>
+            <h2>At the <br /><em>water’s edge</em></h2>
+            <p>
+              Swim beneath the olive trees in the morning. As the sun dips
+              behind the mountains, follow the stone steps down to the lake for
+              an evening on the water.
+            </p>
+            <a
+              class="line"
+              href="https://www.google.com/maps/search/?api=1&query=Lake+Como+Italy"
+              target="_blank"
+              rel="noopener"
+              >Explore Lake Como <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
         </div>
       </section>
       <section id="area" aria-label="Interactive estate map">
@@ -244,14 +267,14 @@
       <div>
         <span
           >Estriya &nbsp; © 2026 · Concept project · Illustrative renders</span
-        ><a href="#home">Back to top ↑</a>
+        ><a href="#opening">Back to top ↑</a>
       </div>
     </footer>
     <dialog id="drawer" aria-label="Navigation">
       <button class="close" aria-label="Close menu">×</button>
       <nav>
         <button class="find">Select an apartment ↗</button>
-        <a href="#home">Estriya</a><a href="#architecture">Architecture</a
+        <a href="#opening">Estriya</a><a href="#architecture">Architecture</a
         ><a href="#residences">Residences</a
         ><a href="#lifestyle">Life at Estriya</a><a href="#area">Estate map</a
         ><button class="enquire">Enquire ↗</button>

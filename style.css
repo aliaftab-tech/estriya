@@ -546,3 +546,160 @@ header .pill:hover {
     font-size: 20px;
   }
 }
+#journey {
+  height: 310svh;
+  background: #ded8cc;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+}
+.poem,
+.vista,
+.vista img,
+.panels,
+.panels div,
+.chapter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poem,
+.chapter {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.verse {
+  transform: translateY(-7svh);
+}
+.verse h2 {
+  font-size: min(8vw, 13svh);
+  margin: 2svh 0 0;
+}
+.print {
+  position: absolute;
+  width: 18%;
+  height: 38%;
+  object-fit: cover;
+}
+.west {
+  bottom: 17%;
+  left: 4%;
+}
+.east {
+  top: 9%;
+  right: 5%;
+  width: 15%;
+  height: 32%;
+}
+.vista img {
+  object-position: 57% center;
+}
+.vista:after,
+.panels div:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #10131155 50%, #11151070);
+}
+.panels div {
+  background: center/cover url(/court.webp);
+}
+.chapter {
+  display: flex;
+  justify-content: space-evenly;
+  font: 400 6.6vw/1 Manrope;
+  text-transform: uppercase;
+  color: white;
+  text-shadow: 0 1px 20px #19191944;
+}
+.chapter span {
+  white-space: pre;
+}
+.navigation {
+  position: absolute;
+  bottom: 4svh;
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rail {
+  width: 18vw;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+.navigation a {
+  font-size: 10px;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  #journey {
+    height: 265svh;
+  }
+  .verse h2 {
+    font-size: min(13vw, 12svh);
+  }
+  .print {
+    width: 27%;
+    height: 21%;
+  }
+  .west {
+    bottom: 13%;
+    left: 4%;
+  }
+  .east {
+    top: 5%;
+  }
+  .chapter {
+    font-size: 8.6vw;
+  }
+  .navigation {
+    bottom: 2svh;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 440px) {
+  #journey,
+  .stage {
+    height: 65svh;
+  }
+  .stage {
+    position: relative;
+  }
+  .poem,
+  .panels,
+  .navigation,
+  .arrival {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 441px) {
+  .chapter span {
+    opacity: 0;
+  }
+  .panels div {
+    clip-path: inset(100% 0 0 0);
+  }
+  .vista {
+    clip-path: inset(77% 39% 0 39%);
+  }
+}
+.navigation a {
+  background: #23251ea6;
+  color: white;
+  padding: 0 16px;
+  border-radius: 30px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .vista img {
+    object-position: 77% center;
+  }
+}

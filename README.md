@@ -14,3 +14,11 @@ Run with Node 22.12+ and `npm ci`, then `npm run dev`. Use `npm run build` for a
 ## Release checks
 
 Test gallery arrows, touch and keyboard, navigation, each plan and draft creation. Check reduced motion, real devices and field performance before going live. Connect an approved sales destination with validation and privacy disclosures before accepting enquiries.
+
+## Phase 2 — The approach
+
+Reference review used ten evenly spaced frames each from four public Vide Infra clips on Awwwards. The [chapter transition](https://www.awwwards.com/inspiration/transitions-pyzhevsky) carries one photograph through a change in scale. The [courtyard](https://www.awwwards.com/inspiration/gallery-pyzhevsky-2) alternates full-width views with offset photography. The [amenities gallery](https://www.awwwards.com/inspiration/gallery-pyzhevsky-1) opens rectangular panels at different times. The [apartments sequence](https://www.awwwards.com/inspiration/gallery-pyzhevsky) lets the lettering leave while the interior remains visible. These observations informed an original sequence with generated lake and courtyard images. Reference footage is excluded from the build.
+
+In journey.js, a native sticky stage holds the composition. ScrollTrigger maps scroll distance to 100 timeline units. The lake expands during units 1–37, its title enters at 24 and leaves from 49, the three courtyard masks start at 52, 58 and 63, and Arrival starts at 74. Scroll up to reverse the sequence. These are Estriya timings. CSS shortens the journey on mobile. Reduced motion and short landscape screens show a still instead.
+
+For regression testing, check the first visit, scroll back, then skip directly to architecture. At 0%, 46%, 99% and 0% of the sticky range, expect respectively neither animated heading, Lake Como, Arrival, then neither. Toggle reduced motion and verify the sticky sequence collapses. Test the navigation links, floor plan selection and enquiry draft after changes.

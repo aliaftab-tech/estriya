@@ -1,3 +1,4 @@
+import { initJourney } from "./journey.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -70,52 +71,7 @@ $("#home").ontouchend = (e) => {
   )
     change(dx < 0 ? 1 : -1);
 };
-gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-  gsap.from(".title > *", {
-    y: 24,
-    opacity: 0,
-    duration: 1,
-    stagger: 0.12,
-    ease: "power3.out",
-  });
-  gsap.to(scene, {
-    yPercent: 18,
-    scale: 1.06,
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#home",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    },
-  });
-  document.querySelectorAll("figure").forEach((el) => {
-    gsap.fromTo(
-      el.querySelector("img"),
-      { scale: 1.16, yPercent: -6 },
-      {
-        yPercent: 6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      },
-    );
-  });
-  document
-    .querySelectorAll("h2")
-    .forEach((el) =>
-      gsap.from(el, {
-        opacity: 0,
-        y: 45,
-        duration: 1,
-        scrollTrigger: { trigger: el, start: "top 95%" },
-      }),
-    );
-});
+initJourney();
 function openPanel(panel) {
   document.querySelector("dialog[open]")?.close();
   panel.showModal();

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Estriya — Private Residences on Lake Como</title>
+    <meta
+      name="description"
+      content="Explore Estriya, a concept for private lakeside residences on Lake Como. Discover the architecture, terraces and three residence layouts."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 30 30">
+        <path
+          d="M3 15h23m-9-9 9 9-9 9"
+          stroke="currentColor"
+          stroke-width="1.35"
+          fill="none"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <section
+        id="home"
+        aria-label="Estriya photography"
+        aria-roledescription="carousel"
+      >
+        <div class="scene">
+          <img
+            src="/exterior.webp"
+            alt="Curved travertine balconies overlooking Lake Como"
+            fetchpriority="high"
+          />
+        </div>
+        <header>
+          <button id="menu" aria-haspopup="dialog"><span></span>Menu</button
+          ><img src="/mark.svg" alt="" width="48" height="52" /><button
+            class="enquire pill"
+          >
+            Enquire <svg><use href="#arrow" /></svg>
+          </button>
+        </header>
+        <div class="title">
+          <div class="label place">Lake Como, Italy</div>
+          <h1>Estriya</h1>
+          <p>Private Lakeside Residences</p>
+        </div>
+        <div class="base">
+          <a href="#architecture"
+            ><span class="circle"
+              ><svg class="down"><use href="#arrow" /></svg></span
+            >Scroll to explore</a
+          >
+          <div class="controls">
+            <div class="counter" aria-live="polite" aria-atomic="true">
+              <span id="num">01</span><span class="track"></span>04<span
+                class="sr"
+                id="caption"
+                >Exterior</span
+              >
+            </div>
+            <button class="circle prev" aria-label="Previous photograph">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button class="circle next" aria-label="Next photograph">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="architecture" class="spread">
+        <div>
+          <div class="label">01 &nbsp; / &nbsp; Architecture</div>
+          <h2>Following the<br /><em>shoreline</em></h2>
+          <p>
+            From the lake, the terraces trace the curves of the shore. Up close,
+            pale travertine gives way to warm oak, bronze frames and the silver
+            leaves of olive trees.
+          </p>
+          <a class="line" href="#residences"
+            >Explore residences <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <figure>
+          <img
+            src="/image3.webp"
+            loading="lazy"
+            alt="Sunlight across the travertine and timber facade"
+          />
+        </figure>
+      </section>
+      <section id="residences">
+        <div class="label">02 &nbsp; / &nbsp; The collection</div>
+        <h2>Residences</h2>
+        <div class="collection">
+          <figure>
+            <img
+              src="/image0.webp"
+              alt="Lake-facing living room"
+              loading="lazy"
+            />
+          </figure>
+          <div class="choices">
+            <div id="options"></div>
+            <div id="specs" aria-live="polite"></div>
+            <button class="line" id="plan">
+              View floor plan <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="lifestyle" class="spread">
+        <figure>
+          <img
+            src="/image1.webp"
+            loading="lazy"
+            alt="Stone deck with loungers and lakeside infinity pool"
+          />
+        </figure>
+        <div>
+          <div class="label">03 &nbsp; / &nbsp; Life at Estriya</div>
+          <h2>At the <br /><em>water’s edge</em></h2>
+          <p>
+            Swim beneath the olive trees in the morning. As the sun dips behind
+            the mountains, follow the stone steps down to the lake for an
+            evening on the water.
+          </p>
+          <a
+            class="line"
+            href="https://www.google.com/maps/search/?api=1&query=Lake+Como+Italy"
+            target="_blank"
+            rel="noopener"
+            >Explore Lake Como <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <img src="/mark.svg" width="56" alt="" />
+      <h2>Private enquiries</h2>
+      <button class="enquire pill">
+        Enquire <svg><use href="#arrow" /></svg>
+      </button>
+      <div>
+        <span
+          >Estriya &nbsp; © 2026 · Concept project · Illustrative renders</span
+        ><a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog id="drawer" aria-label="Navigation">
+      <button class="close" aria-label="Close menu">×</button>
+      <nav>
+        <a href="#home">Estriya</a><a href="#architecture">Architecture</a
+        ><a href="#residences">Residences</a
+        ><a href="#lifestyle">Life at Estriya</a
+        ><button class="enquire">Enquire ↗</button>
+      </nav>
+    </dialog>
+    <dialog id="layout" aria-labelledby="planTitle">
+      <button class="close" aria-label="Close plan">×</button>
+      <div class="label">Concept plan · Not to scale</div>
+      <h3 id="planTitle"></h3>
+      <div id="drawing"></div>
+      <button class="enquire pill">
+        Enquire <svg><use href="#arrow" /></svg>
+      </button>
+    </dialog>
+    <dialog id="contact" aria-labelledby="contactTitle">
+      <button class="close" aria-label="Close enquiry">×</button>
+      <div class="label">Estriya · Lake Como</div>
+      <h3 id="contactTitle">Private enquiry</h3>
+      <form>
+        <label
+          >Your name<input
+            name="name"
+            required
+            maxlength="90"
+            autocomplete="name" /></label
+        ><label
+          >Email<input type="email" name="email" required autocomplete="email"
+        /></label>
+        <label
+          >Interest<select name="interest">
+            <option>General enquiry</option>
+          </select></label
+        >
+        <label
+          >Message<textarea
+            name="message"
+            rows="2"
+            placeholder="I’d like to arrange a viewing…"
+          ></textarea>
+        </label>
+        <p id="note">
+          Preview mode. Create a draft to copy. No information will be sent.
+        </p>
+        <button class="pill" type="submit">Create draft</button>
+      </form>
+      <div hidden id="draft">
+        <textarea rows="8" readonly aria-label="Enquiry draft"></textarea
+        ><button class="pill">Copy draft</button
+        ><button class="line">Edit</button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -38,6 +38,7 @@
         </div>
         <header>
           <button id="menu" aria-haspopup="dialog"><span></span>Menu</button
+          ><button class="find quick">Select an apartment ↗</button
           ><img src="/mark.svg" alt="" width="48" height="52" /><button
             class="enquire pill"
           >
@@ -129,9 +130,21 @@
           />
         </figure>
       </section>
+      <section id="inside" aria-label="Inside the residences">
+        <div class="screen">
+          <div class="interior"></div>
+          <div class="letters" aria-label="Interiors">Interiors</div>
+          <div class="metrics">
+            <span><small>From</small>88</span><em>Interior area in m²</em
+            ><span><small>Up to</small>231</span>
+          </div>
+          <button class="find pill">Select an apartment ↗</button>
+        </div>
+      </section>
       <section id="residences">
         <div class="label">02 &nbsp; / &nbsp; The collection</div>
         <h2>Residences</h2>
+        <button class="find pill">Explore the building ↗</button>
         <div class="collection">
           <figure>
             <img
@@ -197,6 +210,31 @@
         </aside>
       </section>
     </main>
+    <dialog id="finder" aria-label="Select a residence">
+      <button class="close" aria-label="Close selector">×</button>
+      <div class="model">
+        <div class="tower"></div>
+        <div class="mode">
+          <button id="face">Façade</button><button id="cut">3D layers</button>
+        </div>
+        <div class="turn" hidden>
+          <button aria-label="Rotate left">↶</button>Drag to rotate<button
+            aria-label="Rotate right"
+          >
+            ↷
+          </button>
+        </div>
+      </div>
+      <div class="catalog">
+        <div class="label">Estriya / Concept collection</div>
+        <h2>Find your home</h2>
+        <div class="filters"></div>
+        <div class="floorLabel"></div>
+        <div class="units" aria-live="polite"></div>
+        <div class="saved"></div>
+      </div>
+    </dialog>
+
     <footer>
       <img src="/mark.svg" width="56" alt="" />
       <h2>Private enquiries</h2>
@@ -212,6 +250,7 @@
     <dialog id="drawer" aria-label="Navigation">
       <button class="close" aria-label="Close menu">×</button>
       <nav>
+        <button class="find">Select an apartment ↗</button>
         <a href="#home">Estriya</a><a href="#architecture">Architecture</a
         ><a href="#residences">Residences</a
         ><a href="#lifestyle">Life at Estriya</a><a href="#area">Estate map</a

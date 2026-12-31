@@ -28,3 +28,11 @@ For regression testing, check the first visit, scroll back, then skip directly t
 [Published interaction reference](https://www.awwwards.com/inspiration/interactive-3d-map-pyzhevsky). The recording shows a change in viewing angle and a right-hand story panel. The implementation uses an independent orthographic Canvas projection, procedural concept buildings and four keyboard-accessible locations. The site plan does not represent surveyed geography. Drag horizontally to orbit, or use the rotation and zoom controls. Escape closes location details.
 
 Set VITE_SALES_EMAIL and VITE_WHATSAPP (international number) to approved public values before building. The form creates a local draft and has no submission endpoint.
+
+## Phase 4 — Apartment selection
+
+The project domain returned HTTP 403. The [Awwwards case](https://www.awwwards.com/sites/pyzhevsky) and its [apartments recording](https://www.awwwards.com/inspiration/gallery-pyzhevsky) show a persistent apartment shortcut, a widely spaced title, paired area figures and a change of interior through a rectangular mask. The [details recording](https://www.awwwards.com/inspiration/details-view-pyzhevsky) pairs photography with a contrasting information column. The [1000M floor plan page](https://www.1000mchicago.com/floor-plans/) organizes its description by bedroom count. These are visual and navigation references. The live Pyzhevsky selector behavior and underlying code could not be verified.
+
+Estriya keeps the apartment shortcut on the opening screen and in navigation. Scroll through Interiors to reveal 88–231 m². The selector uses an original generated elevation. CSS perspective separates four independently selectable textured levels and rotates them together. This illustrative model has no surveyed dimensions or rear elevation. Drag horizontally or use the turn buttons. Filter by bedroom count, save units, compare dimensions and open a schematic plan. Saved IDs use localStorage when available. Only a browser-local draft is created. Replace the sample inventory, facade and schematic plans before marketing real units.
+
+The filter and floor state live in finder.js. Unit numbers 101–102, 201–202, 301–302 and 401 are examples. The earlier estate overview is a separate neighbourhood illustration. All images depict concepts.

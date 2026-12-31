@@ -1,3 +1,4 @@
+import { finder } from "./finder.js";
 import "./estate.js";
 import { initJourney } from "./journey.js";
 import gsap from "gsap";
@@ -140,9 +141,18 @@ residences.forEach(([name], i) => {
   $("select").add(new Option(name));
 });
 select(0);
+let apartment = "";
+finder(residences, openPanel, (type, id) => {
+  select(type);
+  apartment = id;
+  $("#plan").click();
+});
+$("#layout").addEventListener("close", () => {
+  apartment = "";
+});
 $("#plan").onclick = () => {
   const [name, n] = residences[selected];
-  $("#planTitle").textContent = name;
+  $("#planTitle").textContent = name + (apartment ? " · " + apartment : "");
   const w = 450 / n;
   const beds = Array.from(
     { length: n },
@@ -166,7 +176,13 @@ document.querySelectorAll(".enquire").forEach(
   (button) =>
     (button.onclick = () => {
       edit();
+      while ($("select").length > 4) $("select").remove(4);
       $("select").selectedIndex = $("#layout").open ? selected + 1 : 0;
+      if (apartment && $("#layout").open) {
+        const option = new Option(residences[selected][0] + " · " + apartment);
+        $("select").add(option);
+        option.selected = true;
+      }
       openPanel($("#contact"));
     }),
 );

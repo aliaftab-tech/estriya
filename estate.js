@@ -134,7 +134,7 @@ function render() {
     }
     poly(hero ? "#faf1d8" : "#f9f7ef", ...top);
   }
-  const items = [...blocks, ...trees, [0, 0, 170, 79, 85]].sort(
+  const items = [...blocks, ...trees, [0, 0, 170, 79, 69]].sort(
     (a, b) => depth(a[0], a[1]) - depth(b[0], b[1]),
   );
   for (const item of items) {
@@ -146,14 +146,14 @@ function render() {
       ctx.ellipse(u, v, w * k * 0.7, w * k, 0, 0, 7);
       ctx.fill();
     } else if (w === 170) {
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 4; i++) {
         box(a, b, 155, 68, i * 16 + 14, i * 16, true);
         box(a, b, 170, 79, i * 16 + 16, i * 16 + 14);
       }
     } else box(...item);
   }
   pins.forEach((pin, i) => {
-    const [u, v] = project(places[i][0], places[i][1], i === 0 ? 90 : 0);
+    const [u, v] = project(places[i][0], places[i][1], i === 0 ? 74 : 0);
     pin.style.left = u + "px";
     pin.style.top = v + "px";
     pin.hidden = selected !== -1 && selected !== i;
